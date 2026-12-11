@@ -56,6 +56,10 @@ jobs:
           composer require symfony/validator:${{ matrix.symfony-versions }} --no-update --no-scripts
           composer require --dev symfony/yaml:${{ matrix.symfony-versions }} --no-update --no-scripts
 
+      - name: Drop roave/backward-compatibility-check, which doesn't support Symfony 8
+        if: matrix.symfony-versions == '^8.0'
+        run: composer remove --dev roave/backward-compatibility-check --no-update --no-scripts
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-suggest
 
